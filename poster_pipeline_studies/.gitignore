@@ -1,0 +1,3 @@
+# keep run logs: the cloud session commits them with the results
+!*.log
+.venv/

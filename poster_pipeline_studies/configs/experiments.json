@@ -1,0 +1,424 @@
+{
+ "about": "Poster-pipeline studies: layers, entanglement, poster selectors. Angle scale pi/6 everywhere. See README.md.",
+ "defaults": {
+  "model": "vqc",
+  "selector": "l1",
+  "n_qubits": 8,
+  "L": 4,
+  "loading": "sequential",
+  "entangler": "ring",
+  "steps": 1000,
+  "batch": 1000,
+  "lr": 0.01,
+  "seed": 0,
+  "fold": 0,
+  "budget": null,
+  "n_train": null
+ },
+ "experiments": [
+  {
+   "name": "layers",
+   "blocks": [
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "repeat",
+      "k": 8
+     },
+     "grid": {
+      "L": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential"
+     },
+     "grid": {
+      "L": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 8
+     },
+     "grid": {
+      "budget": [
+       33,
+       49,
+       65,
+       81
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 16,
+      "budget": 49
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 24,
+      "budget": 65
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 32,
+      "budget": 81
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {},
+     "grid": {
+      "model": [
+       "lr",
+       "lr2",
+       "xgb"
+      ],
+      "k": [
+       8,
+       16,
+       24,
+       32
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "entanglement",
+   "blocks": [
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential",
+      "L": 4
+     },
+     "grid": {
+      "entangler": [
+       "none",
+       "chain",
+       "ring",
+       "all"
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "selectors",
+   "blocks": [
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential"
+     },
+     "grid": {
+      "L": [
+       1,
+       2,
+       4
+      ],
+      "selector": [
+       "l1",
+       "mi",
+       "qsep",
+       "cohen_dedup",
+       "consensus",
+       "consensus_tuned",
+       "pca",
+       "pls",
+       "random"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {},
+     "grid": {
+      "model": [
+       "lr",
+       "lr2",
+       "xgb"
+      ],
+      "k": [
+       8,
+       16,
+       32
+      ],
+      "selector": [
+       "l1",
+       "mi",
+       "qsep",
+       "cohen_dedup",
+       "consensus",
+       "consensus_tuned",
+       "pca",
+       "pls",
+       "random"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 8,
+      "budget": 33
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "mi",
+       "qsep",
+       "cohen_dedup",
+       "consensus",
+       "consensus_tuned",
+       "pca",
+       "pls",
+       "random"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 16,
+      "budget": 49
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "mi",
+       "qsep",
+       "cohen_dedup",
+       "consensus",
+       "consensus_tuned",
+       "pca",
+       "pls",
+       "random"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 32,
+      "budget": 81
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "mi",
+       "qsep",
+       "cohen_dedup",
+       "consensus",
+       "consensus_tuned",
+       "pca",
+       "pls",
+       "random"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+id,axis,comparison,N,mean_vqc,mean_comparator,diff,ci_lo,ci_hi,p_one_sided,folds_vqc_ahead,p_holm_official,verdict_official
+E1-a,parameters,VQC (81) vs same-size quadratic (<=81),full,0.9512,0.9536,-0.0024,-0.0036,-0.0011,0.9998,0,1.0000,matched
+E1-b,parameters,VQC (81) vs same-size MLP (<=81),full,0.9512,0.9496,0.0015,0.0005,0.0025,0.0002,5,0.0036,superior
+E2-a1,qubits,VQC 4 qubits (73) vs same-size quadratic,full,0.9506,0.9537,-0.0031,-0.0046,-0.0015,1.0000,0,1.0000,matched
+E2-a2,qubits,VQC 4 qubits (73) vs same-size MLP,full,0.9506,0.9497,0.0009,0.0001,0.0020,0.0142,5,0.1988,matched
+E2-b1,qubits,VQC 6 qubits (85) vs same-size quadratic,full,0.9527,0.9537,-0.0010,-0.0021,0.0002,0.9422,1,1.0000,matched
+E2-b2,qubits,VQC 6 qubits (85) vs same-size MLP,full,0.9527,0.9497,0.0030,0.0017,0.0043,0.0002,5,0.0036,superior
+E3-a,small data,VQC vs same-size quadratic,250,0.9055,0.8975,0.0081,0.0008,0.0151,0.0150,4,0.1988,non-inferior
+E3-b,small data,VQC vs same-size quadratic,500,0.9223,0.9053,0.0169,0.0087,0.0261,0.0002,5,0.0036,superior
+E3-c,small data,VQC vs same-size quadratic,1000,0.9396,0.9316,0.0080,0.0041,0.0123,0.0002,5,0.0036,superior
+E3-d,small data,VQC vs same-size quadratic,2000,0.9472,0.9451,0.0021,0.0002,0.0043,0.0180,5,0.2160,matched
+E3-e,small data,VQC vs best classical (inner CV),250,0.9055,0.9159,-0.0103,-0.0188,-0.0037,0.9998,0,1.0000,inconclusive
+E3-f,small data,VQC vs best classical (inner CV),500,0.9223,0.9277,-0.0055,-0.0171,0.0041,0.8468,1,1.0000,inconclusive
+E3-g,small data,VQC vs best classical (inner CV),1000,0.9396,0.9404,-0.0008,-0.0046,0.0032,0.6780,2,1.0000,non-inferior
+E3-h,small data,VQC vs best classical (inner CV),2000,0.9472,0.9533,-0.0060,-0.0087,-0.0033,1.0000,0,1.0000,comparator better
+E4-a,training steps,VQC vs same-size quadratic at 100 steps,full,0.9324,0.9482,-0.0158,-0.0188,-0.0127,1.0000,0,1.0000,comparator better
+E4-b,training steps,VQC vs Adam logistic regression at 100 steps,full,0.9324,0.9436,-0.0112,-0.0141,-0.0089,1.0000,0,1.0000,comparator better
+E4-c,training steps,VQC vs same-size quadratic at 200 steps,full,0.9403,0.9513,-0.0110,-0.0136,-0.0081,1.0000,0,1.0000,comparator better
+E4-d,training steps,VQC vs Adam logistic regression at 200 steps,full,0.9403,0.9456,-0.0054,-0.0076,-0.0033,1.0000,0,1.0000,comparator better
