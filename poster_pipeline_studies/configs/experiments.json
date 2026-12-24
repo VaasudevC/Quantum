@@ -419,6 +419,508 @@
      }
     }
    ]
+  },
+  {
+   "name": "smalln_replication",
+   "about": "Fresh random training subsets (subset_seed 1) at N=250/500/1000: does the campaign's small-data VQC > same-size quadratic result replicate on new data draws? Same models and settings as campaign E3.",
+   "blocks": [
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential",
+      "L": 4,
+      "subset_seed": 1
+     },
+     "grid": {
+      "n_train": [
+       250,
+       500,
+       1000
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 32,
+      "budget": 81,
+      "subset_seed": 1
+     },
+     "grid": {
+      "n_train": [
+       250,
+       500,
+       1000
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "k": 32,
+      "subset_seed": 1
+     },
+     "grid": {
+      "model": [
+       "lr",
+       "lr2",
+       "xgb"
+      ],
+      "n_train": [
+       250,
+       500,
+       1000
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "smalln_mechanism",
+   "about": "Same subsets as the campaign (subset_seed 0). Where does the small-data gain come from? (a) remove the entanglement (no CNOTs), (b) fewer layers / features (L=1, k=8 and L=2, k=16) each against its same-size quadratic model. Campaign ring L=4 results are the reference (reproduced exactly).",
+   "blocks": [
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential",
+      "L": 4,
+      "entangler": "none"
+     },
+     "grid": {
+      "n_train": [
+       250,
+       500,
+       1000
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential"
+     },
+     "grid": {
+      "L": [
+       1,
+       2
+      ],
+      "n_train": [
+       250,
+       500,
+       1000
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 8,
+      "budget": 33
+     },
+     "grid": {
+      "n_train": [
+       250,
+       500,
+       1000
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 16,
+      "budget": 49
+     },
+     "grid": {
+      "n_train": [
+       250,
+       500,
+       1000
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {},
+     "grid": {
+      "model": [
+       "lr",
+       "lr2",
+       "xgb"
+      ],
+      "k": [
+       8,
+       16
+      ],
+      "n_train": [
+       250,
+       500,
+       1000
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "controls",
+   "about": "Negative control: training/validation labels shuffled, test labels true. Every model should score about 0.5; anything clearly higher would mean leakage.",
+   "blocks": [
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential",
+      "L": 4,
+      "shuffle_labels": true
+     },
+     "grid": {
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 32,
+      "budget": 81,
+      "shuffle_labels": true
+     },
+     "grid": {
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       0
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "k": 32,
+      "shuffle_labels": true
+     },
+     "grid": {
+      "model": [
+       "lr",
+       "xgb"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "layers_extra_seeds",
+   "blocks": [
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "repeat",
+      "k": 8
+     },
+     "grid": {
+      "L": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential"
+     },
+     "grid": {
+      "L": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 8
+     },
+     "grid": {
+      "budget": [
+       33,
+       49,
+       65,
+       81
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 16,
+      "budget": 49
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 24,
+      "budget": 65
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "fixed": {
+      "model": "pm_quad",
+      "k": 32,
+      "budget": 81
+     },
+     "grid": {
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       3,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "entanglement_extra_seeds",
+   "blocks": [
+    {
+     "fixed": {
+      "model": "vqc",
+      "loading": "sequential",
+      "L": 4
+     },
+     "grid": {
+      "entangler": [
+       "none",
+       "chain",
+       "ring",
+       "all"
+      ],
+      "selector": [
+       "l1",
+       "consensus_tuned"
+      ],
+      "fold": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": [
+       3,
+       4
+      ]
+     }
+    }
+   ]
   }
  ]
 }

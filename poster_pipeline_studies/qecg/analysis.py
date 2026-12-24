@@ -15,7 +15,12 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_rows(results="runs", keep_scores=False):
+EXP_ALIAS = {"layers_extra_seeds": "layers", "entanglement_extra_seeds": "entanglement"}   # seeds 3-4 of the same studies
+
+
+def load_rows(results="runs", keep_scores=False, full_data_only=True):
+    """One row per finished unit (duplicates from several machines dropped).
+    full_data_only=True (used by notebooks 01, 02, 04) drops the small-data and shuffled-label runs of notebook 05."""
     d = ROOT / "results" / results
     rows, seen = [], set()
     for p in sorted(d.glob("rows_*.jsonl")):
@@ -27,10 +32,14 @@ def load_rows(results="runs", keep_scores=False):
             if r["unit_id"] in seen:
                 continue
             seen.add(r["unit_id"]); u = r["unit"]
-            rec = {**{k: u.get(k) for k in ("exp", "model", "selector", "k", "L", "loading", "entangler", "fold", "seed", "budget", "steps")},
+            if full_data_only and (u.get("n_train") or u.get("shuffle_labels")):
+                continue
+            rec = {**{k: u.get(k) for k in ("exp", "model", "selector", "k", "L", "loading", "entangler", "fold", "seed", "budget", "steps", "n_train")},
+                   "subset_seed": u.get("subset_seed", 0), "shuffled": bool(u.get("shuffle_labels")),
                    "unit_id": r["unit_id"], "test_auc": r["test_auc"], "val_auc": r.get("val_auc"), "cv_auc": r.get("cv_auc"),
                    "best_step": r.get("best_step"), "n_params": r.get("n_params"), "trace": r.get("trace"), "params": r.get("params"),
                    "features": r.get("features"), "selector_info": r.get("selector_info")}
+            rec["exp"] = EXP_ALIAS.get(rec["exp"], rec["exp"])
             if keep_scores:
                 rec["test_scores"] = np.frombuffer(base64.b64decode(r["test_scores"]), dtype=np.float32)
             rows.append(rec)

@@ -11,7 +11,7 @@ IMPORTANT RULES
   commit + push results every hour.
 - Do not change any code in `qecg/`, any setting in `configs/experiments.json`, or the angle scale. Do not "improve" the
   experiments. If a unit fails, it is logged in `results/runs/FAILED.log`; note it and continue.
-- Do not push to `main`. Push only to the current branch.
+- Do not push to `main`. Push only to the current branch. Other sessions may push to this branch too: always `git pull --rebase` before `git push`.
 
 STEPS
 1. Setup (in `poster_pipeline_studies/`):
@@ -24,7 +24,7 @@ STEPS
 4. Status loop — repeat until the run finishes or it is 07:00 UTC:
    - run `sleep 540; bash scripts/status.sh` as ONE command with the Bash timeout set to 600000 ms (10 minutes; the default
      2-minute timeout is too short). Each check keeps the session active;
-   - about every 6th check (~hourly): `git add -A results && git commit -m "results: $(date -u +%H:%M) UTC" && git push`
+   - about every 6th check (~hourly): `git add results/runs/rows_* results/runs/FAILED* results/run.log; git commit -m "results: $(date -u +%H:%M) UTC" && git pull --rebase && git push`
      (results/runs holds the finished runs; nothing else needs committing).
    - If `status.sh` says "runner: NOT running" before everything is done and the log shows a crash, restart step 3's command
      (finished units are skipped automatically).

@@ -177,10 +177,14 @@ def cache_dir() -> Path:
     d = Path(os.environ.get("QECG_CACHE", Path.home() / ".cache" / "qecg")); d.mkdir(parents=True, exist_ok=True); return d
 
 
-def fit(name, Z, y, tr, va, fold, scale):
-    """Fit selector `name` on inner-training rows `tr` (validation rows `va` are used ONLY by consensus_tuned)."""
-    key = json.dumps(dict(name=name, fold=fold, scale=round(scale, 12), tr=hashlib.sha1(np.asarray(tr).tobytes()).hexdigest()[:16],
-                          va=hashlib.sha1(np.asarray(va).tobytes()).hexdigest()[:16] if name == "consensus_tuned" else None, v=2), sort_keys=True)
+def fit(name, Z, y, tr, va, fold, scale, tag=None):
+    """Fit selector `name` on inner-training rows `tr` (validation rows `va` are used ONLY by consensus_tuned).
+    `tag` (e.g. "shuffled") only separates cache entries fitted on altered labels; None keeps the original cache keys."""
+    kd = dict(name=name, fold=fold, scale=round(scale, 12), tr=hashlib.sha1(np.asarray(tr).tobytes()).hexdigest()[:16],
+              va=hashlib.sha1(np.asarray(va).tobytes()).hexdigest()[:16] if name == "consensus_tuned" else None, v=2)
+    if tag is not None:
+        kd["tag"] = tag
+    key = json.dumps(kd, sort_keys=True)
     path = cache_dir() / "sel" / (name + "_" + hashlib.sha1(key.encode()).hexdigest()[:20] + ".json")
     if path.exists():
         d = json.loads(path.read_text())

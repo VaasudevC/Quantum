@@ -8,6 +8,7 @@ This folder answers four questions from the December meeting with code you can r
 | `notebooks/02_entanglement.ipynb` | Which qubits are connected, how entangled are the states, do the CNOTs matter? | yes |
 | `notebooks/03_small_data_explained.ipynb` | The small-data result and every statistics term on that slide, from the basics | **no** (uses the campaign's results; already run) |
 | `notebooks/04_poster_selectors.ipynb` | The poster's selectors at angle scale π/6 | yes |
+| `notebooks/05_small_data_followup.ipynb` | Small-data result: shuffled-label control, replication on a fresh patient draw, and whether the CNOTs or the depth cause the gain | yes |
 
 ## The pipeline (kept from the poster; one change)
 
@@ -58,7 +59,16 @@ qecg/selectors.py     the poster's nine selectors
 qecg/entanglement.py  Meyer-Wallach Q, pairwise mutual information and concurrence
 qecg/analysis.py      paired comparisons, two-level bootstrap, Holm correction (same as the campaign)
 qecg/run.py           runs configs/experiments.json; resumable; parallel
-configs/experiments.json   every run, listed: layers (570), entanglement (90), selectors (945)
+configs/experiments.json   every run, listed: layers (570), entanglement (90), selectors (945),
+                           controls (20), smalln_replication (195), smalln_mechanism (465),
+                           layers/entanglement extra seeds 3-4 (300 + 60)
 results/campaign/     small extracts of the campaign used by notebook 03
 data/                 the feature table and PTB-XL metadata (copies of cloud_repo/data)
 ```
+
+## Splitting the work over several machines
+
+`python -m qecg.run --exp ... --shard I/N` runs only share I (0-based) of N, chosen by unit id, so N machines can run one
+experiment list with no overlap. Set `QECG_TAG` (e.g. `s0`) on each machine so result files get distinct names; analysis drops any
+duplicate unit automatically. `CLOUD_PROMPT.md` is the main cloud session; `CLOUD_PROMPT_EXTRA_0/1/2.md` are three extra sessions
+that split the new experiments (controls, small-data replication and mechanism, seeds 3-4, then the selectors).

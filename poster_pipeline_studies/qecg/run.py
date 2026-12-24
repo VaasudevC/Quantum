@@ -63,6 +63,16 @@ def b64(a):
     return base64.b64encode(np.asarray(a, dtype=np.float32).tobytes()).decode()
 
 
+def shuffled_labels(y, tr, va, u):
+    """Negative control: permute the labels of the training+validation rows only (test labels stay true).
+    Any AUC clearly above 0.5 on the test set would mean leakage."""
+    if not u.get("shuffle_labels"):
+        return y
+    y = y.copy(); idx = np.concatenate([tr, va])
+    y[idx] = y[idx][np.random.default_rng(777 + 10 * u["fold"] + u["seed"]).permutation(len(idx))]
+    return y
+
+
 def run_unit(u):
     from sklearn.metrics import roc_auc_score
     from qecg import data as D, selectors as S, models as M
@@ -70,9 +80,10 @@ def run_unit(u):
     X, y, g, feats = D.load()
     tr, va, te = D.fold_split(u["fold"])
     if u.get("n_train"):
-        tr, va = D.small_n_rows(u["fold"], u["n_train"])
+        tr, va = D.small_n_rows(u["fold"], u["n_train"], u.get("subset_seed", 0))
+    y = shuffled_labels(y, tr, va, u)
     Z = D.standardize(X, tr)
-    sel = S.fit(u["selector"], Z, y, tr, va, u["fold"], SCALE)
+    sel = S.fit(u["selector"], Z, y, tr, va, u["fold"], SCALE, tag="shuffled" if u.get("shuffle_labels") else None)
     k = u["k"]; F = sel.transform(Z, k)
     row = dict(unit_id=u["unit_id"], unit=u, features=sel.names(feats, k), n_train=int(len(tr)), n_val=int(len(va)), n_test=int(len(te)))
     if u["model"] in ("vqc", "pm_quad", "lr_adam"):
@@ -100,13 +111,13 @@ def run_unit(u):
     return row
 
 
-def _prepare(selector, fold, n_train):
+def _prepare(selector, fold, n_train, subset_seed=0):
     """Fit one selector on one fold's inner-training rows and cache it (runs before training so workers never repeat it)."""
     from qecg import data as D, selectors as S
     X, y, g, feats = D.load()
     tr, va, te = D.fold_split(fold)
     if n_train:
-        tr, va = D.small_n_rows(fold, n_train)
+        tr, va = D.small_n_rows(fold, n_train, subset_seed)
     S.fit(selector, D.standardize(X, tr), y, tr, va, fold, SCALE)
     return selector, fold
 
@@ -116,7 +127,7 @@ def _worker(u, res_dir):
         row = run_unit(u)
     except Exception:
         return u["unit_id"], traceback.format_exc()
-    p = Path(res_dir) / f"rows_{socket.gethostname()}_{os.getpid()}.jsonl"
+    p = Path(res_dir) / f"rows_{os.environ.get('QECG_TAG', '')}{socket.gethostname()}_{os.getpid()}.jsonl"
     with open(p, "a", encoding="utf-8") as f:
         f.write(json.dumps(row, separators=(",", ":")) + "\n"); f.flush(); os.fsync(f.fileno())
     return u["unit_id"], None
@@ -128,12 +139,17 @@ def main(argv=None):
     ap.add_argument("--exp", nargs="*"); ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--quick", action="store_true"); ap.add_argument("--list", action="store_true")
     ap.add_argument("--results", default=None)
+    ap.add_argument("--shard", default=None, help="I/N: run only the units whose id falls in share I of N (0-based), "
+                    "so N machines can split one experiment list without overlap")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
     U = units(cfg, a.exp)
     if a.quick:   # smoke test: fold 0, seed 0, quantum circuits with the L1 selector only, 60 steps
         U = [dict(u, steps=60, unit_id=u["unit_id"] + "_quick") for u in U
              if u["fold"] == 0 and u["seed"] == 0 and u["model"] == "vqc" and u["selector"] == "l1"]
+    if a.shard:
+        si, sn = (int(v) for v in a.shard.split("/"))
+        U = [u for u in U if int(u["unit_id"][:8], 16) % sn == si]
     res_dir = Path(a.results or (ROOT / "results" / ("quick" if a.quick else "runs"))); res_dir.mkdir(parents=True, exist_ok=True)
     done = done_ids(res_dir)
     todo = [u for u in U if u["unit_id"] not in done]
@@ -147,7 +163,7 @@ def main(argv=None):
     todo.sort(key=lambda u: -(u["model"] == "vqc") * (2 ** u.get("n_qubits", 8)) * u.get("L", 1) * u.get("steps", 1))
     print(f"{len(todo)} units to run ({len(U) - len(todo)} already done) with {a.workers} workers -> {res_dir}", flush=True)
     failed = 0; t0 = time.time()
-    combos = sorted({(u["selector"], u["fold"], u.get("n_train") or 0) for u in todo}, key=lambda c: c[0] != "consensus_tuned")
+    combos = sorted({(u["selector"], u["fold"], u.get("n_train") or 0, u.get("subset_seed", 0)) for u in todo if not u.get("shuffle_labels")}, key=lambda c: c[0] != "consensus_tuned")
     if combos:
         print(f"preparing {len(combos)} feature selections (cached for later runs)", flush=True)
         with ProcessPoolExecutor(a.workers) as ex:
@@ -160,7 +176,7 @@ def main(argv=None):
             uid, err = f.result()
             if err:
                 failed += 1
-                with open(res_dir / "FAILED.log", "a") as fh:
+                with open(res_dir / f"FAILED_{os.environ.get('QECG_TAG', '')}{socket.gethostname()}.log", "a") as fh:
                     fh.write(f"{time.strftime('%F %T')} {uid}\n{err}\n")
             if i % 10 == 0 or i == len(todo):
                 el = time.time() - t0
