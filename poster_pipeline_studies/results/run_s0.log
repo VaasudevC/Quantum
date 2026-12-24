@@ -26,3 +26,5 @@ preparing 30 feature selections (cached for later runs)
 [21:24:26] 230/230 done, 0 failed, ~0 min left
 108 units to run (0 already done) with 4 workers -> /home/user/Quantum/poster_pipeline_studies/results/runs
 preparing 10 feature selections (cached for later runs)
+[21:40:40] selections ready
+[22:09:02] 10/108 done, 0 failed, ~437 min left
