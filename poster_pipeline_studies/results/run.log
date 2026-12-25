@@ -27,3 +27,9 @@ preparing 10 feature selections (cached for later runs)
 [02:42:18] 10/454 done, 0 failed, ~1115 min left
 [02:55:59] 20/454 done, 0 failed, ~842 min left
 [03:11:33] 30/454 done, 0 failed, ~768 min left
+[03:22:03] restarting runner to pick up units finished by the sharded sessions (same unit ids in selectors)
+340 units to run (320 already done) with 4 workers -> /home/user/Quantum/poster_pipeline_studies/results/runs
+preparing 10 feature selections (cached for later runs)
+[03:22:28] selections ready
+[03:40:32] 10/340 done, 0 failed, ~610 min left
+[03:52:50] 20/340 done, 0 failed, ~492 min left
