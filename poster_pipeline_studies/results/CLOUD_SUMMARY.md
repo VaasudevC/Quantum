@@ -1,7 +1,7 @@
 # Cloud summary: main session (layers, entanglement, selectors)
 
-Written 2026-12-25 07:48 UTC on branch `poster-studies`. This session followed `CLOUD_PROMPT.md` (steps 1–5 and 7; step 6, executing
-the notebooks, was done by another session at your request). No code in `qecg/`, no setting in `configs/experiments.json` and no angle
+Written 2026-12-25 07:48 UTC on branch `poster-studies`. This session followed `CLOUD_PROMPT.md` (steps 1–5 and 7; step 6 was first
+done by another session, then notebooks 01, 02 and 04 were re-executed here on the complete data). No code in `qecg/`, no setting in `configs/experiments.json` and no angle
 scale was changed.
 
 ## Checks
@@ -54,15 +54,12 @@ Two notes on `results/run.log`:
 
 ## Result tables (copied from the executed notebooks)
 
-**Read first.** The notebooks in `notebooks/executed/` were run by another session at **06:40 UTC**, on the results up to commit
-`0bb86e8`. At that point **selectors was 653/945**; layers and entanglement were complete. So:
+Notebooks 01, 02 and 04 were re-executed by this session at 08:00 UTC on the complete results (all experiments finished). The executed
+copies are in `notebooks/executed/` (0 error cells; 37 s in total). Compared with the 06:40 UTC execution (selectors at 653/945), only
+notebook 04's numbers changed; notebooks 01 and 02 gave identical tables. `results/CLOUD_SUMMARY_extra.md` describes a filter in
+notebook 01 that leaves out layer runs stored under the `selectors` label; the notebook was not changed, so this still applies.
 
-* the tables from notebook 04, and the non-`l1`/`consensus_tuned` rows of notebook 02, use an unfinished selectors experiment;
-* `results/CLOUD_SUMMARY_extra.md` describes a filter in notebook 01 that leaves out finished layer runs stored under the `selectors`
-  label.
-
-Re-running notebooks 01, 02 and 04 now would give the tables on the complete data. Below, the numbers are copied unchanged, with no new
-interpretation. Values are mean test AUC unless the column says otherwise.
+Numbers are copied unchanged, with no new interpretation. Values are mean test AUC unless the column says otherwise.
 
 ### 01_layers.ipynb
 
@@ -211,36 +208,36 @@ mean Q  MI: 0.9675   normal: 0.8818   AUC of Q alone: 0.940
 | k | 8 | 16 | 32 |
 |---|---|---|---|
 | selector |  |  |  |
-| cohen_dedup | 0.9190 | 0.9344 | 0.9466 |
-| consensus | 0.9242 | 0.9379 | 0.9511 |
+| cohen_dedup | 0.9172 | 0.9344 | 0.9466 |
+| consensus | 0.9233 | 0.9381 | 0.9511 |
 | consensus_tuned | 0.9279 | 0.9392 | 0.9503 |
 | l1 | 0.9271 | 0.9386 | 0.9512 |
-| mi | 0.9268 | 0.9401 | 0.9475 |
-| pca | 0.9022 | 0.9283 | 0.9361 |
-| pls | 0.9421 | 0.9441 | 0.9425 |
-| qsep | 0.9174 | 0.9300 | 0.9442 |
-| random | 0.7921 | 0.8740 | 0.9123 |
+| mi | 0.9270 | 0.9401 | 0.9475 |
+| pca | 0.9034 | 0.9282 | 0.9361 |
+| pls | 0.9419 | 0.9444 | 0.9425 |
+| qsep | 0.9184 | 0.9298 | 0.9442 |
+| random | 0.7976 | 0.8738 | 0.9123 |
 
 **Each selector against L1 (paired, Holm-corrected within this notebook; exploratory)**
 
 |  | k | comparison | mean_a | mean_b | diff | ci_lo | ci_hi | folds_a_ahead | p_holm | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 8 | cohen_dedup vs l1 | 0.9190 | 0.9291 | -0.0101 | -0.0125 | -0.0077 | 0 | 0.0096 | B better |
-| 1 | 8 | consensus vs l1 | 0.9242 | 0.9278 | -0.0036 | -0.0075 | 0.0002 | 1 | 0.5024 | no clear difference |
+| 0 | 8 | cohen_dedup vs l1 | 0.9172 | 0.9271 | -0.0099 | -0.0121 | -0.0077 | 0 | 0.0096 | B better |
+| 1 | 8 | consensus vs l1 | 0.9233 | 0.9271 | -0.0038 | -0.0074 | 0.0002 | 1 | 0.4832 | no clear difference |
 | 2 | 8 | consensus_tuned vs l1 | 0.9279 | 0.9271 | 0.0009 | -0.0022 | 0.0041 | 3 | 1.0000 | same (within ±0.005) |
-| 3 | 8 | mi vs l1 | 0.9268 | 0.9273 | -0.0005 | -0.0024 | 0.0015 | 1 | 1.0000 | same (within ±0.005) |
-| 4 | 8 | pca vs l1 | 0.9022 | 0.9274 | -0.0252 | -0.0307 | -0.0181 | 0 | 0.0096 | B better |
-| 5 | 8 | pls vs l1 | 0.9421 | 0.9278 | 0.0143 | 0.0112 | 0.0174 | 5 | 0.0096 | A better |
-| 6 | 8 | qsep vs l1 | 0.9174 | 0.9258 | -0.0084 | -0.0106 | -0.0052 | 0 | 0.0096 | B better |
-| 7 | 8 | random vs l1 | 0.7921 | 0.9272 | -0.1351 | -0.1712 | -0.1013 | 0 | 0.0096 | B better |
-| 8 | 16 | cohen_dedup vs l1 | 0.9344 | 0.9385 | -0.0041 | -0.0059 | -0.0022 | 0 | 0.0096 | B better |
-| 9 | 16 | consensus vs l1 | 0.9379 | 0.9383 | -0.0005 | -0.0024 | 0.0011 | 2 | 1.0000 | same (within ±0.005) |
+| 3 | 8 | mi vs l1 | 0.9270 | 0.9271 | -0.0001 | -0.0017 | 0.0015 | 2 | 1.0000 | same (within ±0.005) |
+| 4 | 8 | pca vs l1 | 0.9034 | 0.9271 | -0.0237 | -0.0304 | -0.0168 | 0 | 0.0096 | B better |
+| 5 | 8 | pls vs l1 | 0.9419 | 0.9271 | 0.0148 | 0.0117 | 0.0174 | 5 | 0.0096 | A better |
+| 6 | 8 | qsep vs l1 | 0.9184 | 0.9271 | -0.0087 | -0.0110 | -0.0062 | 0 | 0.0096 | B better |
+| 7 | 8 | random vs l1 | 0.7976 | 0.9271 | -0.1295 | -0.1567 | -0.1002 | 0 | 0.0096 | B better |
+| 8 | 16 | cohen_dedup vs l1 | 0.9344 | 0.9386 | -0.0042 | -0.0059 | -0.0021 | 0 | 0.0096 | B better |
+| 9 | 16 | consensus vs l1 | 0.9381 | 0.9386 | -0.0005 | -0.0022 | 0.0012 | 2 | 1.0000 | same (within ±0.005) |
 | 10 | 16 | consensus_tuned vs l1 | 0.9392 | 0.9386 | 0.0006 | -0.0031 | 0.0043 | 3 | 1.0000 | same (within ±0.005) |
 | 11 | 16 | mi vs l1 | 0.9401 | 0.9386 | 0.0015 | -0.0020 | 0.0047 | 3 | 1.0000 | same (within ±0.005) |
-| 12 | 16 | pca vs l1 | 0.9283 | 0.9385 | -0.0102 | -0.0126 | -0.0075 | 0 | 0.0096 | B better |
-| 13 | 16 | pls vs l1 | 0.9441 | 0.9383 | 0.0058 | 0.0045 | 0.0068 | 4 | 0.0096 | A better |
-| 14 | 16 | qsep vs l1 | 0.9300 | 0.9388 | -0.0088 | -0.0110 | -0.0063 | 0 | 0.0096 | B better |
-| 15 | 16 | random vs l1 | 0.8740 | 0.9385 | -0.0645 | -0.0801 | -0.0498 | 0 | 0.0096 | B better |
+| 12 | 16 | pca vs l1 | 0.9282 | 0.9386 | -0.0104 | -0.0124 | -0.0084 | 0 | 0.0096 | B better |
+| 13 | 16 | pls vs l1 | 0.9444 | 0.9386 | 0.0058 | 0.0044 | 0.0069 | 5 | 0.0096 | A better |
+| 14 | 16 | qsep vs l1 | 0.9298 | 0.9386 | -0.0088 | -0.0112 | -0.0061 | 0 | 0.0096 | B better |
+| 15 | 16 | random vs l1 | 0.8738 | 0.9386 | -0.0648 | -0.0804 | -0.0495 | 0 | 0.0096 | B better |
 | 16 | 32 | cohen_dedup vs l1 | 0.9466 | 0.9512 | -0.0046 | -0.0057 | -0.0035 | 0 | 0.0096 | B better |
 | 17 | 32 | consensus vs l1 | 0.9511 | 0.9512 | -0.0000 | -0.0016 | 0.0018 | 2 | 1.0000 | same (within ±0.005) |
 | 18 | 32 | consensus_tuned vs l1 | 0.9503 | 0.9512 | -0.0009 | -0.0040 | 0.0017 | 2 | 1.0000 | same (within ±0.005) |
@@ -255,33 +252,33 @@ mean Q  MI: 0.9675   normal: 0.8818   AUC of Q alone: 0.940
 |  | model | lr | lr2 | pm_quad | vqc | xgb |
 |---|---|---|---|---|---|---|
 | k | selector |  |  |  |  |  |
-| 8 | cohen_dedup | 0.9166 | 0.9250 | 0.9182 | 0.9190 | 0.9279 |
-| 8 | consensus | 0.9199 | 0.9272 | 0.9267 | 0.9242 | 0.9348 |
+| 8 | cohen_dedup | 0.9149 | 0.9215 | 0.9186 | 0.9172 | 0.9241 |
+| 8 | consensus | 0.9199 | 0.9319 | 0.9263 | 0.9233 | 0.9368 |
 | 8 | consensus_tuned | 0.9227 | 0.9347 | 0.9307 | 0.9279 | 0.9421 |
 | 8 | l1 | 0.9222 | 0.9311 | 0.9280 | 0.9271 | 0.9378 |
-| 8 | mi | 0.9112 | 0.9345 | 0.9291 | 0.9268 | 0.9438 |
-| 8 | pca | 0.9016 | 0.9139 | 0.9008 | 0.9022 | 0.9180 |
-| 8 | pls | 0.9477 | 0.9460 | 0.9411 | 0.9421 | 0.9474 |
-| 8 | qsep | 0.9159 | 0.9286 | 0.9246 | 0.9174 | 0.9378 |
-| 8 | random | 0.7123 | 0.8140 | 0.8052 | 0.7921 | 0.8461 |
-| 16 | cohen_dedup | 0.9293 | 0.9395 | 0.9330 | 0.9344 | 0.9436 |
-| 16 | consensus | 0.9266 | 0.9492 | 0.9402 | 0.9379 | 0.9500 |
+| 8 | mi | 0.9160 | 0.9359 | 0.9284 | 0.9270 | 0.9462 |
+| 8 | pca | 0.9022 | 0.9135 | 0.9033 | 0.9034 | 0.9199 |
+| 8 | pls | 0.9443 | 0.9472 | 0.9421 | 0.9419 | 0.9472 |
+| 8 | qsep | 0.9130 | 0.9312 | 0.9232 | 0.9184 | 0.9373 |
+| 8 | random | 0.7589 | 0.8197 | 0.7973 | 0.7976 | 0.8388 |
+| 16 | cohen_dedup | 0.9279 | 0.9395 | 0.9329 | 0.9344 | 0.9445 |
+| 16 | consensus | 0.9311 | 0.9489 | 0.9395 | 0.9381 | 0.9519 |
 | 16 | consensus_tuned | 0.9317 | 0.9480 | 0.9400 | 0.9392 | 0.9539 |
 | 16 | l1 | 0.9320 | 0.9466 | 0.9402 | 0.9386 | 0.9517 |
-| 16 | mi | 0.9242 | 0.9490 | 0.9355 | 0.9401 | 0.9573 |
-| 16 | pca | 0.9289 | 0.9362 | 0.9298 | 0.9283 | 0.9456 |
-| 16 | pls | 0.9480 | 0.9514 | 0.9479 | 0.9441 | 0.9511 |
-| 16 | qsep | 0.9215 | 0.9450 | 0.9262 | 0.9300 | 0.9550 |
-| 16 | random | 0.8316 | 0.8873 | 0.8632 | 0.8740 | 0.9057 |
-| 32 | cohen_dedup | 0.9471 | 0.9549 | 0.9473 | 0.9466 | 0.9624 |
-| 32 | consensus | 0.9432 | 0.9613 | 0.9540 | 0.9511 | 0.9645 |
+| 16 | mi | 0.9255 | 0.9481 | 0.9383 | 0.9401 | 0.9571 |
+| 16 | pca | 0.9289 | 0.9435 | 0.9310 | 0.9282 | 0.9456 |
+| 16 | pls | 0.9480 | 0.9543 | 0.9497 | 0.9444 | 0.9527 |
+| 16 | qsep | 0.9215 | 0.9440 | 0.9270 | 0.9298 | 0.9515 |
+| 16 | random | 0.8358 | 0.8893 | 0.8548 | 0.8738 | 0.9063 |
+| 32 | cohen_dedup | 0.9409 | 0.9546 | 0.9469 | 0.9466 | 0.9598 |
+| 32 | consensus | 0.9456 | 0.9605 | 0.9531 | 0.9511 | 0.9654 |
 | 32 | consensus_tuned | 0.9424 | 0.9580 | 0.9510 | 0.9503 | 0.9648 |
 | 32 | l1 | 0.9452 | 0.9587 | 0.9536 | 0.9512 | 0.9640 |
-| 32 | mi | 0.9316 | 0.9533 | 0.9448 | 0.9475 | 0.9621 |
-| 32 | pca | 0.9435 | 0.9542 | 0.9450 | 0.9361 | 0.9533 |
-| 32 | pls | 0.9502 | 0.9553 | 0.9532 | 0.9425 | 0.9548 |
-| 32 | qsep | 0.9352 | 0.9527 | 0.9432 | 0.9442 | 0.9604 |
-| 32 | random | 0.8993 | 0.9148 | 0.9121 | 0.9123 | 0.9262 |
+| 32 | mi | 0.9316 | 0.9546 | 0.9450 | 0.9475 | 0.9629 |
+| 32 | pca | 0.9382 | 0.9530 | 0.9444 | 0.9361 | 0.9550 |
+| 32 | pls | 0.9504 | 0.9570 | 0.9520 | 0.9425 | 0.9561 |
+| 32 | qsep | 0.9353 | 0.9539 | 0.9434 | 0.9442 | 0.9604 |
+| 32 | random | 0.9020 | 0.9263 | 0.9071 | 0.9123 | 0.9394 |
 
 **What weights did the tuned hybrid choose?**
 
