@@ -38,3 +38,34 @@ preparing 10 feature selections (cached for later runs)
 [04:29:10] 50/340 done, 0 failed, ~389 min left
 [04:37:25] 60/340 done, 0 failed, ~352 min left
 [04:48:43] 70/340 done, 0 failed, ~334 min left
+[04:53:56] 80/340 done, 0 failed, ~299 min left
+[04:54:02] 90/340 done, 0 failed, ~255 min left
+[04:54:07] 100/340 done, 0 failed, ~221 min left
+[04:54:14] 110/340 done, 0 failed, ~193 min left
+[04:54:20] 120/340 done, 0 failed, ~169 min left
+[04:54:28] 130/340 done, 0 failed, ~149 min left
+[04:54:34] 140/340 done, 0 failed, ~132 min left
+[04:54:39] 150/340 done, 0 failed, ~117 min left
+[04:54:42] 160/340 done, 0 failed, ~104 min left
+[04:54:45] 170/340 done, 0 failed, ~93 min left
+[04:54:48] 180/340 done, 0 failed, ~82 min left
+[04:54:51] 190/340 done, 0 failed, ~73 min left
+[04:54:54] 200/340 done, 0 failed, ~65 min left
+[04:54:57] 210/340 done, 0 failed, ~58 min left
+[04:55:00] 220/340 done, 0 failed, ~51 min left
+[04:55:03] 230/340 done, 0 failed, ~44 min left
+[04:55:05] 240/340 done, 0 failed, ~39 min left
+[04:55:08] 250/340 done, 0 failed, ~34 min left
+[04:55:16] 260/340 done, 0 failed, ~29 min left
+[04:55:25] 270/340 done, 0 failed, ~24 min left
+[04:55:32] 280/340 done, 0 failed, ~20 min left
+[04:55:41] 290/340 done, 0 failed, ~16 min left
+[04:56:00] 300/340 done, 0 failed, ~13 min left
+[04:56:24] 310/340 done, 0 failed, ~9 min left
+[04:56:51] 320/340 done, 0 failed, ~6 min left
+[04:57:18] 330/340 done, 0 failed, ~3 min left
+[04:57:53] 340/340 done, 0 failed, ~0 min left
+538 units to run (677 already done) with 4 workers -> /home/user/Quantum/poster_pipeline_studies/results/runs
+preparing 35 feature selections (cached for later runs)
+[05:00:18] selections ready
+[05:30:33] 10/538 done, 0 failed, ~1724 min left
