@@ -42,3 +42,5 @@ error: cannot pull with rebase: You have unstaged changes.
 error: Please commit or stash them.
 411 units to run (13 already done) with 4 workers -> /home/user/Quantum/poster_pipeline_studies/results/runs
 preparing 45 feature selections (cached for later runs)
+[23:25:56] selections ready
+[23:56:57] 10/411 done, 0 failed, ~1337 min left
