@@ -80,3 +80,5 @@ preparing 35 feature selections (cached for later runs)
 [07:05:32] 50/320 done, 0 failed, ~463 min left
 [07:15:14] 60/320 done, 0 failed, ~413 min left
 [07:26:25] 70/320 done, 0 failed, ~381 min left
+[07:36:30] 80/320 done, 0 failed, ~350 min left
+[07:47 UTC] runner finished: all 320 units written to rows_vm_387[5-8].jsonl, 0 failed (final progress lines were not captured: process exited between log copies)
