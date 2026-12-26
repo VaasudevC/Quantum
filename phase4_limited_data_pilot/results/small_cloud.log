@@ -166,3 +166,4 @@
 3300/4320 done, 0 failed, 80.4 min, about 25 min left
 3320/4320 done, 0 failed, 80.8 min, about 24 min left
 3340/4320 done, 0 failed, 81.5 min, about 24 min left
+[22:01 UTC] run finished: 4320/4320 rows in results/small/rows_cloud_vm.jsonl, no FAILED log; pilot.run --list: 5760/5760 finished (last progress lines not captured: the log file was replaced by git rebase while the process wrote to it)
