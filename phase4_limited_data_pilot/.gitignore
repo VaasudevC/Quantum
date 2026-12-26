@@ -1,0 +1,6 @@
+__pycache__/
+results/quick/
+FAILED_*.log
+!*.log
+*.nbi
+*.nbc
