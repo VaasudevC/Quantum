@@ -4,3 +4,4 @@ FAILED_*.log
 !*.log
 *.nbi
 *.nbc
+.venv/

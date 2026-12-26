@@ -47,6 +47,9 @@ for ent, ro in (("brick", "z+nn"), ("none", "z+nn"), ("ring", "z")):
         e = np.zeros_like(p); e[i] = 1e-5; assert abs((m.loss_grad(p + e, T, y, .01)[0] - m.loss_grad(p - e, T, y, .01)[0]) / 2e-5 - g[i]) < 1e-7
     if fast.AVAILABLE:
         L2, g2 = M.LeadVQC(ent, ro, use_fast=True).loss_grad(p, T, y, .01); assert abs(L - L2) < 1e-12 and np.abs(g - g2).max() < 1e-12
+m = M.QuadModel(); p = m.init(1); g = m.loss_grad(p, T, y, .01)[1]
+for i in range(66):
+    e = np.zeros(66); e[i] = 1e-5; assert abs((m.loss_grad(p + e, T, y, .01)[0] - m.loss_grad(p - e, T, y, .01)[0]) / 2e-5 - g[i]) < 1e-7
 print("ok  training gradients match numerical ones", "and the compiled version" if fast.AVAILABLE else "(numba not installed: slow version in use)")
 
 z = rng.normal(size=(3, 32)); p = D.shuffled_leads(0, 0); back = D.reorder(D.reorder(z, p), np.argsort(p)); assert np.array_equal(back, z)

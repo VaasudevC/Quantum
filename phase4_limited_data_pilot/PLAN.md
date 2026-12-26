@@ -52,3 +52,4 @@ MI vs healthy is included to show the size of the gap between classical and quan
 
 ## Changes after the plan
 - 26 Dec, localiser scoring fixed. The first version pooled the scores of all five folds into one AUC. The classical side can use a different model in each fold, so its scores were on different scales, and posterior looked 0.127 better for quantum. AUC is now computed inside each fold and averaged, and each model is calibrated on its own scores. No model was retrained.
+- 27 Dec, after the first round (5 of 20 groups) was seen: added `quad`, a size-matched classical model (66 numbers against 88), trained like the circuit. It joins the classical pool, so it can only make a GO harder. The rule is unchanged.

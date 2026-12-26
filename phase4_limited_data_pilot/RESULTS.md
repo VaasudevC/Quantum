@@ -17,4 +17,16 @@ Pilot half only; the vault is untouched. AUC on unseen patients.
 - **The heart's layout does not clearly matter.** Shuffling the leads changes little.
 - **The best classical models usually win by using all 249 measurements.** Our 32 inputs leave out leads III and aVF, which show the bottom wall. That is likely why inferior has the largest gap.
 
+## Same-size and same-input rivals (first round, 16 question-size cells, exploratory)
+| Rival on the same 32 inputs | Average difference | Circuit ahead | Interval above zero | Interval below zero |
+|---|---|---|---|---|
+| Quadratic, 66 numbers | +0.044 | 16 of 16 | 12 | 0 |
+| Logistic regression, 33 numbers | +0.023 | 15 of 16 | 10 | 0 |
+| Logistic regression with lead pairs, 61 numbers | +0.014 | 14 of 16 | 8 | 0 |
+| XGBoost | +0.001 | 7 of 16 | 2 | 4 |
+| Random forest | -0.003 | 7 of 16 | 3 | 6 |
+| Gaussian process | +0.002 | 6 of 16 | 2 | 2 |
+
+The circuit (88 numbers) beats the small classical models on average and is level with XGBoost. The quadratic model scores below plain logistic regression here, so it is a weak rival. The lead-pairs model is the fairer size comparison.
+
 A final decision needs all 20 groups: `python -m pilot.run --study small --workers 4`.

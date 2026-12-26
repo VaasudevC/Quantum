@@ -9,7 +9,8 @@ QUANTUM
     qk_lead         quantum kernel with the same encoding and brick-wall, then an SVM
     qk_lead_noent, qk_lead_shuf     its two controls
 CLASSICAL, same 32 features
-    lr, lr_pairs, lr2, svm_rbf, gp, rf, xgb
+    lr, lr_pairs, quad, lr2, svm_rbf, gp, rf, xgb
+    quad is the size-matched rival: 66 learned numbers (the circuit has 88), trained exactly like the circuit
     lr_pairs adds products of neighbouring leads: the information the pair readout gives the circuit
     lr2 adds all products of two features. Our earlier work found the poster circuit is 98.6% such a function (FINDINGS.md)
     gp (Gaussian process) was the best classical model at very small sizes (SMALLDATA.md)
@@ -18,6 +19,7 @@ CLASSICAL, all 249 features (a tougher test: they may use everything)
 """
 from __future__ import annotations
 import numpy as np
+from scipy.special import expit
 import warnings
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.exceptions import ConvergenceWarning
@@ -37,7 +39,7 @@ SCALE = np.pi / 6
 LR, BATCH = 0.03, 512
 CHECKS_SMALL, CHECKS_ALL = (25, 50, 100, 200), (100, 200, 400, 800)     # training lengths tried for small groups / all patients
 QUANTUM = ("vqc_lead", "vqc_lead_noent", "vqc_lead_shuf", "vqc_poster", "qk_lead", "qk_lead_noent", "qk_lead_shuf")
-CLASSICAL = ("lr", "lr_pairs", "lr2", "svm_rbf", "gp", "rf", "xgb", "lr_all", "rf_all", "xgb_all")
+CLASSICAL = ("lr", "lr_pairs", "quad", "lr2", "svm_rbf", "gp", "rf", "xgb", "lr_all", "rf_all", "xgb_all")
 
 
 def folds3(y):
@@ -89,12 +91,32 @@ class LeadVQC:
                 yield t, p
 
 
+class QuadModel(LeadVQC):
+    """Size-matched classical model: w.x + b + a (u.x)^2, 66 numbers. It inherits the circuit's training loop unchanged."""
+    def __init__(self):
+        self.n_params = 66
+
+    def init(self, seed):
+        p = np.random.default_rng(seed).normal(scale=0.1, size=66); p[32] = 0
+        return p
+
+    def decision(self, T, p):
+        return T @ p[:32] + p[32] + p[33] * (T @ p[34:]) ** 2
+
+    def loss_grad(self, p, T, y, l2, cw=None):
+        n = len(y); cw = class_weights(y) if cw is None else cw; sw = np.where(y == 1, cw[1], cw[0]); h = T @ p[34:]; f = self.decision(T, p)
+        q = sw * (expit(f) - y) / n; pen = np.r_[p[:32], 0, 0, p[34:]]
+        g = np.concatenate([T.T @ q, [q.sum(), q @ h ** 2], T.T @ (2 * p[33] * h * q)])
+        return float((sw * (np.logaddexp(0, f) - y * f)).mean() + l2 * (pen @ pen)), g + 2 * l2 * pen
+
+
 def class_weights(y):
     n = len(y); return n / (2 * (n - y.sum())), n / (2 * y.sum())
 
 
-def fit_vqc(T, y, Te, seed, entangler, readout):
-    m = LeadVQC(entangler, readout); checks = CHECKS_SMALL if len(y) <= BATCH else CHECKS_ALL; cv = {}
+def fit_adam(m, T, y, Te, seed):
+    """Tune the number of steps and the penalty of model m by cross-validation, then train on the whole group."""
+    checks = CHECKS_SMALL if len(y) <= BATCH else CHECKS_ALL; cv = {}
     for l2 in (0.0, 0.01):
         for a, b in folds3(y):
             for t, p in m.train(T[a], y[a], l2, seed, checks):
@@ -177,11 +199,13 @@ def fit_grid(name, X, y, Xe):
 
 
 def _fit(name, T, y, Te, seed):
+    if name == "quad":
+        return fit_adam(QuadModel(), T, y, Te, seed)
     ent = "none" if name.endswith("_noent") else "brick"
     if name == "vqc_poster":
-        return fit_vqc(T, y, Te, seed, "ring", "z")
+        return fit_adam(LeadVQC("ring", "z"), T, y, Te, seed)
     if name.startswith("vqc"):
-        return fit_vqc(T, y, Te, seed, ent, "z+nn")
+        return fit_adam(LeadVQC(ent, "z+nn"), T, y, Te, seed)
     if name.startswith("qk"):
         return fit_qk(T, y, Te, ent)
     if name == "svm_rbf":

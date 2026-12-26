@@ -43,7 +43,7 @@ def scoreboard(d, quantum=("vqc_lead", "qk_lead")):
         b, b32 = best_classical(g), best_classical(g, True)
         for q in quantum:
             r = dict(task=t, n=n, quantum=q, best_classical=b)
-            for lab, other in (("vs_best", b), ("vs_best_same_features", b32), ("vs_lr2_twin", "lr2"), ("vs_no_entanglement", q + "_noent"), ("vs_shuffled_leads", q + "_shuf")):
+            for lab, other in (("vs_best", b), ("vs_best_same_features", b32), ("vs_lr2_twin", "lr2"), ("vs_same_size", "quad"), ("vs_xgb_same_inputs", "xgb"), ("vs_no_entanglement", q + "_noent"), ("vs_shuffled_leads", q + "_shuf")):
                 z = paired(g, q, other); r.update({lab: z["diff"], lab + "_lo": z["lo"], lab + "_hi": z["hi"], "groups": z["groups"]})
             out.append(r)
     return pd.DataFrame(out)
